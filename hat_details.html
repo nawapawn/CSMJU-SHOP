@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <!-- กำหนดการเข้ารหัสตัวอักษรเป็น UTF-8 เพื่อรองรับภาษาไทย -->
+    <meta charset="UTF-8" />
+    <!-- ตั้งค่า viewport สำหรับการแสดงผลที่เหมาะสมบนอุปกรณ์เคลื่อนที่ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ตั้งชื่อหน้าเว็บ -->
+    <title>หมวก CS MAEJO - CSMJU SHOP</title>
+    <!-- นำเข้า Google Fonts (Inter และ Noto Sans Thai) เพื่อใช้ในหน้าเว็บ -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- กำหนด favicon ของหน้าเว็บ -->
+    <link rel="icon" type="image/png" href="CSMJU_SHOP/favicon cs.png" />
+    <!-- นำเข้า Tailwind CSS จาก CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้าไฟล์ CSS เพิ่มเติม -->
+    <link rel="stylesheet" href="css/index.css">
+    <!-- กำหนดการตั้งค่าสำหรับ Tailwind CSS -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans Thai"', "Inter", "sans-serif"],
+              heading: ['"Noto Sans Thai"', "Inter", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563EB",
+              secondary: "#3B82F6",
+              accent: "#BFDBFE",
+              darktext: "#1F2937",
+              lighttext: "#4B5563",
+              borderlight: "#E5E7EB",
+              borderdark: "#D1D5DB",
+              background: "#F9FAFB",
+              cardbg: "#FFFFFF",
+            },
+          },
+        },
+      };
+    </script>
+    <!-- กำหนดสไตล์ CSS เพิ่มเติม -->
+    <style>
+      body {
+        font-family: "Noto Sans Thai", "Inter", sans-serif;
+        overflow-y: scroll;
+      }
+      body.overflow-hidden {
+        overflow: hidden;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #a0a0a0;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #777;
+      }
+    </style>
+  </head>
+
+  <body class="bg-background text-darktext">
+    <!-- ส่วนหัวของหน้าเว็บ -->
+    <header class="bg-cardbg text-darktext font-sans shadow-sm relative z-20 border-b border-borderlight">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <!-- ปุ่มเมนู hamburger และโลโก้ -->
+        <div class="flex items-center gap-4">
+          <button
+            id="hamburger-btn"
+            class="focus:outline-none p-2 rounded-md hover:bg-gray-100 transition-colors duration-200 md:hidden"
+            aria-label="Toggle mobile menu"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-7 h-7 text-darktext"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <a href="index.html">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight whitespace-nowrap text-primary">CSMJU SHOP</h1>
+          </a>
+        </div>
+
+        <!-- เมนูนำทางและปุ่มสำหรับเดสก์ท็อป -->
+        <div class="hidden md:flex items-center gap-4">
+          <nav class="flex space-x-6 text-lg font-medium">
+            <a href="index.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >หน้าหลัก</a
+            >
+            <a href="shrit_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >เสื้อ</a
+            >
+            <a href="bag_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >กระเป๋า</a
+            >
+            <a href="glass_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >แก้ว</a
+            >
+            <a href="hat_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >หมวก</a
+            >
+            <a href="um_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >ร่ม</a
+            >
+            <a href="pin_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >เข็มกลัด</a
+            >
+            <a href="book_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >สมุด</a
+            >
+            <a href="pen_details.html" class="py-2 px-3 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200"
+              >ปากกา</a
+            >
+          </nav>
+          <a
+            href="login.html"
+            class="p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+            aria-label="Admin login page"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-darktext hover:text-primary transition-colors duration-200"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <circle cx="12" cy="7" r="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5.5 21c0-3.5 7-3.5 7-3.5s7 0 7 3.5" />
+            </svg>
+          </a>
+          <button
+            id="cartToggleDesktop"
+            class="focus:outline-none relative p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+            aria-label="View shopping cart"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-9 h-9 text-darktext hover:text-primary transition-colors duration-200"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.3 5.3a1 1 0 001 1.2h12a1 1 0 001-1.2L17 13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"
+              />
+            </svg>
+            <span
+              id="cart-count-desktop"
+              class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-semibold rounded-full h-5 w-5 flex items-center justify-center border-2 border-cardbg transition-all duration-200"
+              >0</span
+            >
+          </button>
+        </div>
+
+        <!-- ปุ่มสำหรับมือถือ: ล็อกอินและตะกร้าสินค้า -->
+        <div class="flex items-center gap-2 md:hidden">
+          <a
+            href="login.html"
+            class="p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+            aria-label="Admin login page"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-7 h-7 text-darktext hover:text-primary transition-colors duration-200"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <circle cx="12" cy="7" r="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5.5 21c0-3.5 7-3.5 7-3.5s7 0 7 3.5" />
+            </svg>
+          </a>
+          <button
+            id="cartToggleMobile"
+            class="focus:outline-none relative p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+            aria-label="View shopping cart"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-7 h-7 text-darktext hover:text-primary transition-colors duration-200"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.3 5.3a1 1 0 001 1.2h12a1 1 0 001-1.2L17 13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"
+              />
+            </svg>
+            <span
+              id="cart-count-mobile"
+              class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-semibold rounded-full h-5 w-5 flex items-center justify-center border-2 border-cardbg transition-all duration-200"
+              >0</span
+            >
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- เมนูนำทางสำหรับมือถือ -->
+    <nav
+      id="mobile-menu"
+      class="hidden bg-cardbg text-darktext font-sans px-4 py-3 space-y-2 md:hidden flex flex-col items-center gap-2 shadow-md z-10 absolute w-full rounded-b-lg border-b border-l border-r border-borderlight transform transition-transform duration-300 ease-out -translate-y-full"
+    >
+      <a
+        href="index.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >หน้าหลัก</a
+      >
+      <a
+        href="shrit_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >เสื้อ</a
+      >
+      <a
+        href="bag_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >กระเป๋า</a
+      >
+      <a
+        href="glass_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >แก้ว</a
+      >
+      <a
+        href="hat_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >หมวก</a
+      >
+      <a
+        href="um_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >ร่ม</a
+      >
+      <a
+        href="pin_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >เข็มกลัด</a
+      >
+      <a
+        href="book_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >สมุด</a
+      >
+      <a
+        href="pen_details.html"
+        class="block w-full text-center px-4 py-2 rounded-md hover:bg-accent hover:text-primary transition-colors duration-200 text-base font-medium"
+        >ปากกา</a
+      >
+    </nav>
+
+    <!-- โมดัลตะกร้าสินค้า -->
+    <div
+      id="cartModal"
+      class="fixed inset-0 z-50 hidden bg-black bg-opacity-40 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300 ease-out opacity-0"
+    >
+      <div
+        class="bg-cardbg rounded-xl shadow-xl w-full max-w-lg h-[80vh] md:h-auto md:max-h-[80vh] p-6 relative flex flex-col border border-borderlight transform transition-transform duration-300 ease-out translate-y-8 scale-95"
+      >
+        <button
+          id="closeCart"
+          class="absolute top-4 right-4 text-gray-500 hover:text-red-600 text-3xl transition-colors duration-200"
+          aria-label="Close shopping cart"
+        >
+          &times;
+        </button>
+        <h2 class="text-2xl font-bold mb-6 font-heading text-primary text-center border-b pb-3 border-borderlight">
+          ตะกร้าสินค้าของคุณ
+        </h2>
+        <div id="cart-items" class="flex-1 space-y-4 overflow-y-auto pr-2 custom-scrollbar">
+          <p class="text-lighttext font-sans text-center py-4">ยังไม่มีสินค้าในตะกร้า</p>
+        </div>
+        <div id="cart-summary" class="mt-6 pt-4 border-t border-borderlight">
+          <p class="text-xl font-bold text-right font-sans text-darktext">
+            ยอดรวม: <span id="cart-total" class="text-primary">0</span> บาท
+          </p>
+<a
+  href="customer_form.html"
+  class="mt-5 block w-full bg-primary text-white text-center py-3 rounded-lg hover:bg-secondary transition-colors font-sans text-lg shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
+>
+  ดำเนินการชำระเงิน
+</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ส่วนรายละเอียดสินค้า -->
+    <section class="max-w-5xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- รูปภาพสินค้า -->
+        <div class="bg-cardbg rounded-lg shadow-sm overflow-hidden border border-borderlight">
+          <img
+            src="CSMJU_SHOP/hat.png"
+            alt="หมวก CS MAEJO"
+            class="w-full h-[400px] md:h-[500px] object-cover"
+          />
+        </div>
+
+        <!-- ข้อมูลสินค้า -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-darktext mb-4 font-heading">หมวก CS MAEJO</h1>
+            <p class="text-xl text-darktext font-medium mb-2">
+              ราคา: <span class="text-primary">450 บาท</span>
+            </p>
+            <p class="text-lg text-red-600 mb-4">คงเหลือ: <span class="font-semibold">20 ใบ</span></p>
+            <p class="text-base text-lighttext mb-6">
+              หมวก CS MAEJO ออกแบบพิเศษเพื่อเฉลิมฉลองครบรอบ 30 ปี สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้ ผลิตจากวัสดุคุณภาพสูง สวมใส่สบาย มีให้เลือกหลายสี เหมาะสำหรับทุกโอกาสและเป็นของที่ระลึกสุดพิเศษ
+            </p>
+
+            <!-- ตัวเลือกสี -->
+            <div class="mb-4">
+              <label for="color-select" class="block text-sm font-medium text-lighttext mb-2">สี:</label>
+              <select
+                id="color-select"
+                class="border border-borderlight rounded-md p-2 text-base bg-cardbg focus:ring-primary focus:border-primary transition-colors duration-200 w-full max-w-xs cursor-pointer"
+              >
+                <option value="ขาว">ขาว</option>
+                <option value="ดำ">ดำ</option>
+                <option value="น้ำเงิน">น้ำเงิน</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ปุ่มเพิ่มลงตะกร้า -->
+          <button
+            class="add-to-cart w-full bg-primary text-white py-3 rounded-md hover:bg-secondary transition-colors font-medium text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
+            data-id="hat"
+            data-name="หมวก CS MAEJO"
+            data-price="450"
+            data-image="CSMJU_SHOP/hat.png"
+            data-colors='["ขาว", "ดำ", "น้ำเงิน"]'
+          >
+            เพิ่มลงตะกร้า
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนท้ายของหน้าเว็บ -->
+    <footer class="bg-darktext text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-heading font-bold mb-4">CS MJU Club</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-primary">วิทย์คอมกรุ๊ป</a></li>
+            <li><a href="#" class="hover:text-primary">ทีมงาน</a></li>
+            <li><a href="#" class="hover:text-primary">ผลิตภัณฑ์</a></li>
+            <li><a href="#" class="hover:text-primary">ความมุ่งมั่น</a></li>
+            <li><a href="#" class="hover:text-primary">สิทธิของแบรนด์</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-heading font-bold mb-4">ประเภทสินค้า</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-primary">คอลเลคชั่นคุณผู้ชาย</a></li>
+            <li><a href="#" class="hover:text-primary">คอลเลคชั่นคุณผู้หญิง</a></li>
+            <li><a href="#" class="hover:text-primary">คอลเลคชันกระเป๋า</a></li>
+            <li><a href="#" class="hover:text-primary">คอลเลกชันครบรอบ</a></li>
+            <li><a href="#" class="hover:text-primary">คอลเลกชันใหม่</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-heading font-bold mb-4">ช่วยเหลือ & ติดต่อ</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-primary">คำถามที่พบบ่อย</a></li>
+            <li><a href="mailto:service@lacoste.co.th" class="hover:text-primary">mju6704101341@mju.ac.th</a></li>
+            <li><a href="tel:+6622969955" class="hover:text-primary">(+66) 053-873890-3</a></li>
+            <li>ติดต่อศูนย์ให้บริการลูกค้าของเรา</li>
+            <li>พร้อมให้บริการทุกวันตลอด 24 ชั่วโมง</li>
+            <li>สาขาวิชาวิทยาการคอมพิวเตอร์
+                ชั้น 6, อาคาร 60 ปี คณะวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้
+                63 หมู่ 4 ต.หนองหาร อ.สันทราย จ.เชียงใหม่ 50290</li>
+            <li>(ไม่เว้นวันหยุดนักขัตฤกษ์)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-heading font-bold mb-4">ติดตามเรา</h3>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-primary"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+            <a href="#" class="hover:text-primary"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.148 3.227-1.691 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.692-4.771 4.919-4.919 1.266-.058 1.644-.07 4.849-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.982-6.98.058-1.281.072-1.689.072-4.948 0-3.259-.014-3.667-.072-4.948-.2-4.358-2.618-6.78-6.98-6.98-1.281-.058-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="#" class="hover:text-primary"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.723-.951.555-2.005.959-3.127 1.184-.896-.959-2.173-1.559-3.591-1.559-2.717 0-4.92 2.203-4.920 4.917 0 .39.045.765.127 1.124C7.691 8.094 4.066 6.13 1.64 3.161c-.427.722-.666 1.561-.666 2.475 0 1.708.86 3.215 2.164 4.106-.797-.025-1.548-.246-2.203-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.413.111-.849.171-1.296.171-.314 0-.615-.03-.916-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.809 2.105-6.102 2.105-.39 0-.779-.023-1.17-.067 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63.961-.689 1.8-1.56 2.46-2.548l-.047-.02z"/></svg></a>
+            <a href="#" class="hover:text-primary"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 12"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 text-center text-sm opacity-80">
+        <p>© 2025 CS MAEJO SHOP. All rights reserved.</p>
+        <p>Designed with passion by CS MJU Team</p>
+      </div>
+    </footer>
+
+    <script>
+      // --- การกำหนดตัวแปร DOM ---
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const cartModal = document.getElementById("cartModal");
+      const closeCartBtn = document.getElementById("closeCart");
+      const cartToggleMobileBtn = document.getElementById("cartToggleMobile");
+      const cartToggleDesktopBtn = document.getElementById("cartToggleDesktop");
+      const cartItemsContainer = document.getElementById("cart-items");
+      const cartTotalSpan = document.getElementById("cart-total");
+      const cartCountMobileSpan = document.getElementById("cart-count-mobile");
+      const cartCountDesktopSpan = document.getElementById("cart-count-desktop");
+      const addToCartBtn = document.querySelector(".add-to-cart");
+
+      let cart = [];
+
+      // --- ฟังก์ชันช่วยเหลือ ---
+      function toggleMobileMenu() {
+        mobileMenu.classList.toggle("hidden");
+        mobileMenu.classList.toggle("-translate-y-full");
+        mobileMenu.classList.toggle("translate-y-0");
+      }
+
+      function toggleCartModal(show) {
+        if (show) {
+          cartModal.classList.remove("hidden");
+          document.body.classList.add("overflow-hidden");
+          setTimeout(() => {
+            cartModal.classList.remove("opacity-0");
+            cartModal.querySelector("div").classList.remove("translate-y-8", "scale-95");
+          }, 10);
+        } else {
+          cartModal.classList.add("opacity-0");
+          cartModal.querySelector("div").classList.add("translate-y-8", "scale-95");
+          setTimeout(() => {
+            cartModal.classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+          }, 300);
+        }
+      }
+
+      function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountMobileSpan.textContent = totalItems;
+        cartCountDesktopSpan.textContent = totalItems;
+        cartCountMobileSpan.classList.toggle("hidden", totalItems === 0);
+        cartCountDesktopSpan.classList.toggle("hidden", totalItems === 0);
+      }
+
+      function renderCart() {
+        cartItemsContainer.innerHTML = "";
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = '<p class="text-lighttext font-sans text-center py-4">ยังไม่มีสินค้าในตะกร้า</p>';
+          cartTotalSpan.textContent = "0";
+          updateCartCount();
+          return;
+        }
+
+        let total = 0;
+        cart.forEach((item) => {
+          total += item.price * item.quantity;
+          const itemDiv = document.createElement("div");
+          itemDiv.classList.add(
+            "flex",
+            "flex-col",
+            "sm:flex-row",
+            "items-start",
+            "sm:items-center",
+            "bg-gray-50",
+            "p-3",
+            "rounded-lg",
+            "shadow-sm",
+            "font-sans",
+            "border",
+            "border-borderlight",
+            "transition-all",
+            "duration-200",
+            "ease-out"
+          );
+          itemDiv.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-md mr-0 mb-3 sm:mr-4 sm:mb-0 border border-borderlight flex-shrink-0" />
+            <div class="flex-1 w-full sm:w-auto">
+              <h3 class="text-lg font-semibold text-primary mb-1">${item.name}</h3>
+              <p class="text-base text-darktext mb-1">ราคา: ${item.price} บาท</p>
+              ${
+                item.colors && item.colors.length > 0
+                  ? `
+                <div class="flex items-center mt-2">
+                    <label for="color-${item.id}" class="text-sm text-lighttext mr-2">สี:</label>
+                    <select id="color-${item.id}" class="color-select border border-borderlight rounded-md p-1 text-sm bg-cardbg focus:ring-primary focus:border-primary transition-colors duration-200 cursor-pointer" data-id="${item.id}">
+                        ${item.colors
+                          .map(
+                            (color) =>
+                              `<option value="${color}" ${
+                                item.selectedColor === color ? "selected" : ""
+                              }>${color}</option>`
+                          )
+                          .join("")}
+                    </select>
+                </div>
+              `
+                  : ""
+              }
+            </div>
+            <div class="flex items-center justify-between w-full sm:w-auto mt-4 sm:mt-0 sm:ml-4 flex-shrink-0">
+                <div class="flex items-center gap-1 bg-gray-100 rounded-md p-1 border border-borderlight">
+                    <button class="quantity-decrease bg-gray-200 text-darktext w-7 h-7 rounded-md flex items-center justify-center hover:bg-gray-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50" data-id="${item.id}" aria-label="Decrease quantity of ${item.name}">-</button>
+                    <span class="quantity-display text-md font-medium w-8 text-center">${item.quantity}</span>
+                    <button class="quantity-increase bg-gray-200 text-darktext w-7 h-7 rounded-md flex items-center justify-center hover:bg-gray-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50" data-id="${item.id}" aria-label="Increase quantity of ${item.name}">+</button>
+                </div>
+                <button class="remove-item text-red-500 hover:text-red-700 ml-4 p-1 rounded-md hover:bg-red-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50" data-id="${item.id}" aria-label="Remove ${item.name} from cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            </div>
+          `;
+          cartItemsContainer.appendChild(itemDiv);
+        });
+
+        cartTotalSpan.textContent = total;
+        updateCartCount();
+        attachCartItemEventListeners();
+      }
+
+      function attachCartItemEventListeners() {
+        document.querySelectorAll(".quantity-increase").forEach((button) => {
+          button.onclick = (e) => {
+            const itemId = e.currentTarget.dataset.id;
+            const itemToUpdate = cart.find((item) => item.id === itemId);
+            if (itemToUpdate) {
+              itemToUpdate.quantity++;
+            }
+            renderCart();
+          };
+        });
+
+        document.querySelectorAll(".quantity-decrease").forEach((button) => {
+          button.onclick = (e) => {
+            const itemId = e.currentTarget.dataset.id;
+            const itemIndex = cart.findIndex((item) => item.id === itemId);
+            if (itemIndex > -1) {
+              if (cart[itemIndex].quantity > 1) {
+                cart[itemIndex].quantity--;
+              } else {
+                cart.splice(itemIndex, 1);
+              }
+            }
+            renderCart();
+          };
+        });
+
+        document.querySelectorAll(".remove-item").forEach((button) => {
+          button.onclick = (e) => {
+            const itemId = e.currentTarget.dataset.id;
+            const itemIndex = cart.findIndex((item) => item.id === itemId);
+            if (itemIndex > -1) {
+              cart.splice(itemIndex, 1);
+            }
+            renderCart();
+          };
+        });
+
+        document.querySelectorAll(".color-select").forEach((select) => {
+          select.onchange = (e) => {
+            const itemId = e.currentTarget.dataset.id;
+            const itemToUpdate = cart.find((item) => item.id === itemId);
+            if (itemToUpdate) {
+              itemToUpdate.selectedColor = e.currentTarget.value;
+            }
+          };
+        });
+      }
+
+      // --- การตั้งค่าตัวจัดการเหตุการณ์ ---
+      hamburgerBtn.addEventListener("click", toggleMobileMenu);
+      cartToggleMobileBtn.addEventListener("click", () => toggleCartModal(true));
+      cartToggleDesktopBtn.addEventListener("click", () => toggleCartModal(true));
+      closeCartBtn.addEventListener("click", () => toggleCartModal(false));
+      cartModal.addEventListener("click", (e) => {
+        if (e.target === cartModal) {
+          toggleCartModal(false);
+        }
+      });
+
+      // เพิ่มสินค้าลงตะกร้า
+      addToCartBtn.addEventListener("click", () => {
+        const colorSelect = document.getElementById("color-select");
+        const selectedColor = colorSelect.value;
+
+        const item = {
+          id: addToCartBtn.dataset.id,
+          name: addToCartBtn.dataset.name,
+          price: parseFloat(addToCartBtn.dataset.price),
+          image: addToCartBtn.dataset.image,
+          quantity: 1,
+          colors: JSON.parse(addToCartBtn.dataset.colors),
+          selectedColor: selectedColor,
+        };
+
+        const existingItemIndex = cart.findIndex(
+          (cartItem) =>
+            cartItem.id === item.id &&
+            cartItem.selectedColor === item.selectedColor
+        );
+
+        if (existingItemIndex > -1) {
+          cart[existingItemIndex].quantity++;
+        } else {
+          cart.push(item);
+        }
+
+        renderCart();
+        toggleCartModal(true);
+      });
+
+      // แสดงตะกร้าเริ่มต้นเมื่อโหลดหน้าเว็บ
+      renderCart();
+    </script>
+  </body>
+</html>
