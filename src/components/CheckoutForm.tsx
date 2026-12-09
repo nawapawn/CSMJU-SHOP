@@ -3,6 +3,7 @@ import { clearCart, fmt, getCart, notifyToast, openCartDrawer, type CartItem } f
 
 export default function CheckoutForm() {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [delivery, setDelivery] = useState<"delivery" | "pickup">("delivery");
   const [slipSrc, setSlipSrc] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [successOpen, setSuccessOpen] = useState(false);
@@ -41,15 +42,29 @@ export default function CheckoutForm() {
             <div><label className="block text-xs font-bold mb-1">นามสกุล *</label><input type="text" className="editorial-input" required /></div>
           </div>
           <div><label className="block text-xs font-bold mb-1">เบอร์โทรศัพท์ (10 หลัก) *</label><input type="tel" pattern="[0-9]{10}" placeholder="0812345678" className="editorial-input" required /></div>
-          <div><label className="block text-xs font-bold mb-1">ที่อยู่สำหรับจัดส่ง *</label><textarea rows={3} className="editorial-input" required /></div>
+          <div>
+            <label className="block text-xs font-bold mb-1">
+              {delivery === "pickup" ? "หมายเหตุเพิ่มเติม (รับสินค้าที่ชั้น 6 อาคาร 60 ปี คณะวิทยาศาสตร์)" : "ที่อยู่สำหรับจัดส่ง *"}
+            </label>
+            <textarea
+              rows={delivery === "pickup" ? 2 : 3}
+              className="editorial-input"
+              placeholder={delivery === "pickup" ? "ระบุวัน/เวลาที่สะดวกเข้ามารับสินค้า (ไม่บังคับ)" : "บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"}
+              required={delivery === "delivery"}
+            />
+          </div>
 
           <h2 className="text-xs font-extrabold uppercase tracking-wider pt-2 pb-2 border-b border-[#D9DDE5]">2. การรับสินค้าและการชำระเงิน</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold mb-1.5">วิธีการรับสินค้า *</label>
               <div className="grid grid-cols-2 gap-2 text-sm">
-                <label className="border border-[#D9DDE5] px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="radio" name="delivery" value="delivery" className="accent-[#1F3FC3]" required /> จัดส่ง</label>
-                <label className="border border-[#D9DDE5] px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="radio" name="delivery" value="pickup" className="accent-[#1F3FC3]" /> รับเอง</label>
+                <label className={`border px-3 py-2 flex items-center gap-2 cursor-pointer ${delivery === "delivery" ? "border-[#1F3FC3] bg-[#EEF2FF] font-semibold" : "border-[#D9DDE5]"}`}>
+                  <input type="radio" name="delivery" value="delivery" checked={delivery === "delivery"} onChange={() => setDelivery("delivery")} className="accent-[#1F3FC3]" /> จัดส่ง
+                </label>
+                <label className={`border px-3 py-2 flex items-center gap-2 cursor-pointer ${delivery === "pickup" ? "border-[#1F3FC3] bg-[#EEF2FF] font-semibold" : "border-[#D9DDE5]"}`}>
+                  <input type="radio" name="delivery" value="pickup" checked={delivery === "pickup"} onChange={() => setDelivery("pickup")} className="accent-[#1F3FC3]" /> รับเอง
+                </label>
               </div>
             </div>
             <div><label className="block text-xs font-bold mb-1">วันที่สั่งซื้อ *</label><input type="date" defaultValue={new Date().toISOString().split("T")[0]} className="editorial-input" required /></div>

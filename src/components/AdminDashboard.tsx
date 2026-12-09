@@ -175,7 +175,7 @@ export default function AdminDashboard() {
                         <td className="py-2.5 px-3 font-semibold">{p.stock}</td>
                         <td className="py-2.5 px-3"><span className={`px-2 py-0.5 text-[11px] font-bold border ${b.cls}`}>{b.label}</span></td>
                         <td className="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
-                          <button type="button" onClick={() => { setEditId(p.id); setName(p.name); setPrice(String(p.price)); setCategory(p.category); setStock(String(p.stock)); setImage(p.image); }} className="btn-subtle px-2.5 py-1 text-xs">แก้ไข</button>
+                          <button type="button" onClick={() => { setEditId(p.id); setName(p.name); setPrice(String(p.price)); setCategory(p.category); setStock(String(p.stock)); setImage(p.image); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-subtle px-2.5 py-1 text-xs">แก้ไข</button>
                           <button type="button" onClick={() => setDelId(p.id)} className="border border-[#DC2626] text-[#DC2626] px-2.5 py-1 text-xs hover:bg-[#DC2626] hover:text-white">ลบ</button>
                         </td>
                       </tr>

@@ -36,6 +36,11 @@ export default function StoreHeader({ activeNav = "" }: { activeNav?: string }) 
     };
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [drawerOpen]);
+
   const totalCount = cart.reduce((s, i) => s + i.quantity, 0);
   const totalPrice = cart.reduce((s, i) => s + i.price * i.quantity, 0);
 
@@ -158,7 +163,9 @@ export default function StoreHeader({ activeNav = "" }: { activeNav?: string }) 
             <span className="text-sm font-bold">ยอดรวม ({totalCount} ชิ้น)</span>
             <span className="text-xl font-extrabold text-[#1F3FC3]">{fmt(totalPrice)} บาท</span>
           </div>
-          <a href="/checkout" className="btn-cobalt w-full py-3 text-sm flex items-center justify-center gap-2">ดำเนินการสั่งซื้อ →</a>
+          {cart.length > 0 && (
+            <a href="/checkout" onClick={() => setDrawerOpen(false)} className="btn-cobalt w-full py-3 text-sm flex items-center justify-center gap-2">ดำเนินการสั่งซื้อ →</a>
+          )}
           <button type="button" onClick={() => setDrawerOpen(false)} className="btn-outline w-full py-2.5 text-sm">เลือกซื้อสินค้าต่อ</button>
         </div>
       </aside>
