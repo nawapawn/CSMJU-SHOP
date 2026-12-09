@@ -1,0 +1,174 @@
+import { useEffect, useState } from "react";
+import { CATEGORIES } from "../data/products";
+import { fmt, getCart, removeCartItem, updateCartQty, type CartItem } from "../lib/cart";
+
+export default function StoreHeader({ activeNav = "" }: { activeNav?: string }) {
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [badgeKey, setBadgeKey] = useState(0);
+  const [toast, setToast] = useState<{ msg: string; type: string } | null>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      setCart(getCart());
+      setBadgeKey((k) => k + 1);
+    };
+    const onOpen = () => setDrawerOpen(true);
+    const onToast = (e: Event) => {
+      const { message, type } = (e as CustomEvent).detail;
+      setToast({ msg: message, type });
+      setTimeout(() => setToast(null), 2400);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDrawerOpen(false);
+
+    sync();
+    window.addEventListener("csmju:cart", sync);
+    window.addEventListener("csmju:open-cart", onOpen);
+    window.addEventListener("csmju:toast", onToast);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("csmju:cart", sync);
+      window.removeEventListener("csmju:open-cart", onOpen);
+      window.removeEventListener("csmju:toast", onToast);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const totalCount = cart.reduce((s, i) => s + i.quantity, 0);
+  const totalPrice = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    window.location.href = search.trim() ? `/products?q=${encodeURIComponent(search.trim())}` : "/products";
+  };
+
+  return (
+    <>
+      {/* Announcement Bar */}
+      <div className="bg-[#171717] text-white text-[11px]">
+        <div className="max-w-6xl mx-auto px-4 h-8 flex items-center justify-between">
+          <span className="truncate">CSMJU SHOP — Computer Science, Maejo University</span>
+          <span className="hidden sm:inline text-[#93C5FD]">CS MAEJO 30th Anniversary</span>
+        </div>
+      </div>
+
+      {/* Main Header */}
+      <header className="bg-white border-b border-[#D9DDE5] sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-1.5 -ml-1.5" aria-label="เมนู">☰</button>
+            <a href="/" className="flex items-center gap-3">
+              <span className="text-xl font-extrabold tracking-tight">CSMJU <span className="text-[#1F3FC3]">SHOP</span></span>
+              <span className="hidden sm:block h-6 w-px bg-[#D1D5DB]" />
+              <span className="hidden sm:block text-[10px] leading-tight font-semibold uppercase text-[#64748B]">COMPUTER SCIENCE<br />MAEJO UNIVERSITY</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <form onSubmit={handleSearch} className="hidden md:flex items-center border border-[#D9DDE5] bg-[#F8FAFC] focus-within:border-[#1F3FC3] focus-within:bg-white w-56">
+              <input value={search} onChange={(e) => setSearch(e.target.value)} type="search" placeholder="ค้นหาสินค้า..." className="w-full bg-transparent px-3 py-1.5 text-sm focus:outline-none" />
+            </form>
+            <a href="/login" className="p-2 hover:text-[#1F3FC3]" title="เข้าสู่ระบบเจ้าหน้าที่" aria-label="เข้าสู่ระบบเจ้าหน้าที่">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path strokeLinecap="square" d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6" /></svg>
+            </a>
+            <button type="button" onClick={() => setDrawerOpen(true)} className="relative p-2 hover:text-[#1F3FC3]" aria-label="ตะกร้าสินค้า">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="square" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" /></svg>
+              {totalCount > 0 && (
+                <span key={badgeKey} className="badge-pop absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-[#1F3FC3] text-white text-[10px] font-bold flex items-center justify-center">
+                  {totalCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        <nav className="hidden lg:block border-t border-[#D9DDE5]">
+          <div className="max-w-6xl mx-auto px-4 flex items-center justify-between gap-5">
+            {CATEGORIES.map((c) => (
+              <a key={c.key} href={c.href} className={`cat-nav-link ${activeNav === c.key ? "active" : ""}`}>{c.label}</a>
+            ))}
+          </div>
+        </nav>
+
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-[#D9DDE5] bg-white">
+            <form onSubmit={handleSearch} className="p-3 border-b border-[#D9DDE5] flex gap-2">
+              <input value={search} onChange={(e) => setSearch(e.target.value)} type="search" placeholder="ค้นหาสินค้า..." className="editorial-input py-1.5 text-sm" />
+              <button type="submit" className="btn-cobalt px-4 text-xs whitespace-nowrap">ค้นหา</button>
+            </form>
+            {CATEGORIES.map((c) => (
+              <a key={c.key} href={c.href} className={`block px-4 py-2.5 text-sm border-b border-[#D9DDE5] ${activeNav === c.key ? "text-[#1F3FC3] font-bold bg-[#F8FAFC]" : ""}`}>{c.label}</a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {/* Right-Side Cart Drawer */}
+      <div
+        onClick={() => setDrawerOpen(false)}
+        className={`fixed inset-0 bg-slate-900/35 z-50 transition-opacity duration-300 ${drawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+      />
+      <aside
+        aria-label="ตะกร้าสินค้า"
+        style={{ transition: "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+        className={`fixed top-0 right-0 bottom-0 w-full max-w-[420px] bg-white border-l border-[#D1D5DB] z-50 flex flex-col ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <div className="px-5 h-16 border-b border-[#D9DDE5] flex items-center justify-between shrink-0">
+          <h2 className="text-base font-bold">ตะกร้าสินค้า ({totalCount})</h2>
+          <button type="button" onClick={() => setDrawerOpen(false)} className="text-xl leading-none p-1 hover:text-[#1F3FC3]" aria-label="ปิด">&times;</button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-5">
+          {cart.length === 0 ? (
+            <div className="py-16 text-center">
+              <p className="text-sm font-bold text-[#171717] mb-1">ยังไม่มีสินค้าในตะกร้า</p>
+              <p className="text-xs text-[#64748B] mb-5">เลือกชมของที่ระลึก CS MAEJO 30th Anniversary ได้เลย</p>
+              <a href="/products" onClick={() => setDrawerOpen(false)} className="btn-outline inline-block px-5 py-2 text-xs">เลือกชมสินค้าทั้งหมด →</a>
+            </div>
+          ) : (
+            cart.map((item) => (
+              <div key={item.key} className="flex gap-3 py-4 border-b border-[#D9DDE5]">
+                <img src={item.image} alt={item.name} className="w-[72px] h-[72px] object-cover border border-[#D9DDE5] bg-[#F8FAFC] shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-sm font-bold truncate">{item.name}</h4>
+                  <p className="text-xs text-[#64748B]">
+                    {[item.selectedColor && `สี: ${item.selectedColor}`, item.selectedSize && `ขนาด: ${item.selectedSize}`].filter(Boolean).join(" · ")}
+                  </p>
+                  <p className="text-sm font-bold text-[#1F3FC3] mt-1">{fmt(item.price)} บาท</p>
+                  <div className="flex items-center justify-between mt-2">
+                    <div className="inline-flex items-center border border-[#D9DDE5]">
+                      <button type="button" onClick={() => updateCartQty(item.key, -1)} className="w-7 h-7 text-sm hover:bg-[#F8FAFC]" aria-label="ลดจำนวน">−</button>
+                      <span className="w-7 text-center text-xs font-bold">{item.quantity}</span>
+                      <button type="button" onClick={() => updateCartQty(item.key, 1)} className="w-7 h-7 text-sm hover:bg-[#F8FAFC]" aria-label="เพิ่มจำนวน">+</button>
+                    </div>
+                    <button type="button" onClick={() => removeCartItem(item.key)} className="p-1.5 text-[#64748B] hover:text-[#DC2626]" aria-label="ลบสินค้า">
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="square" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        <div className="p-5 border-t border-[#D9DDE5] shrink-0 space-y-2.5">
+          <div className="flex justify-between items-baseline mb-2">
+            <span className="text-sm font-bold">ยอดรวม ({totalCount} ชิ้น)</span>
+            <span className="text-xl font-extrabold text-[#1F3FC3]">{fmt(totalPrice)} บาท</span>
+          </div>
+          <a href="/checkout" className="btn-cobalt w-full py-3 text-sm flex items-center justify-center gap-2">ดำเนินการสั่งซื้อ →</a>
+          <button type="button" onClick={() => setDrawerOpen(false)} className="btn-outline w-full py-2.5 text-sm">เลือกซื้อสินค้าต่อ</button>
+        </div>
+      </aside>
+
+      {/* Toast */}
+      {toast && (
+        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-[#171717] text-white px-5 py-3 text-sm font-medium border-l-4 ${toast.type === "error" ? "border-[#DC2626]" : "border-[#16A34A]"}`}>
+          {toast.msg}
+        </div>
+      )}
+    </>
+  );
+}

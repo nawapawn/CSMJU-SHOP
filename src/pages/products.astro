@@ -1,0 +1,12 @@
+---
+import StoreLayout from "../layouts/StoreLayout.astro";
+import ProductGrid from "../components/ProductGrid";
+---
+<StoreLayout title="สินค้าทั้งหมด — CSMJU SHOP" activeNav="all">
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <nav class="text-xs text-[#64748B] mb-4 flex gap-2">
+      <a href="/" class="hover:text-[#1F3FC3]">หน้าแรก</a><span>/</span><span class="text-[#171717] font-semibold">สินค้าทั้งหมด</span>
+    </nav>
+    <ProductGrid client:load />
+  </main>
+</StoreLayout>

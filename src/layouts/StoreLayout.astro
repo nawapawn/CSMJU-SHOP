@@ -1,0 +1,52 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import StoreHeader from "../components/StoreHeader";
+import { CATEGORIES } from "../data/products";
+
+interface Props {
+  title: string;
+  activeNav?: string;
+}
+const { title, activeNav = "" } = Astro.props;
+const productCats = CATEGORIES.filter((c) => c.image);
+---
+<BaseLayout title={title}>
+  <StoreHeader client:load activeNav={activeNav} />
+  <slot />
+  <footer class="bg-white border-t border-[#171717] mt-14">
+    <div class="max-w-6xl mx-auto px-4 py-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-[#D9DDE5] text-xs text-[#64748B]">
+      <div>
+        <h3 class="text-sm font-extrabold text-[#171717] mb-2">CSMJU SHOP</h3>
+        <p class="leading-relaxed">สาขาวิชาวิทยาการคอมพิวเตอร์ ชั้น 6 อาคาร 60 ปี คณะวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้ จ.เชียงใหม่ 50290</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#171717] uppercase mb-2">สินค้า</h4>
+        <div class="flex flex-wrap gap-x-2 gap-y-1">
+          {productCats.map((c, idx) => (
+            <>
+              <a href={c.href} class="hover:text-[#1F3FC3]">{c.label}</a>
+              {idx < productCats.length - 1 && <span>/</span>}
+            </>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#171717] uppercase mb-2">ช่วยเหลือ</h4>
+        <ul class="space-y-1">
+          <li><a href="/products" class="hover:text-[#1F3FC3]">สินค้าทั้งหมด</a></li>
+          <li><a href="/checkout" class="hover:text-[#1F3FC3]">แบบฟอร์มสั่งซื้อ</a></li>
+          <li><a href="/login" class="hover:text-[#1F3FC3]">เข้าสู่ระบบเจ้าหน้าที่</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#171717] uppercase mb-2">ติดต่อเรา</h4>
+        <p><a href="mailto:mju6704101341@mju.ac.th" class="hover:text-[#1F3FC3]">mju6704101341@mju.ac.th</a></p>
+        <p class="mt-1"><a href="tel:+6653873890" class="hover:text-[#1F3FC3]">(+66) 053-873890-3</a></p>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between gap-2 text-xs text-[#64748B]">
+      <span>© 2025 CS MAEJO SHOP. All rights reserved.</span>
+      <span>Designed with passion by CS MJU Team</span>
+    </div>
+  </footer>
+</BaseLayout>
