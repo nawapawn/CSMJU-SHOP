@@ -1,5 +1,7 @@
 # CSMJU SHOP — Cobalt Editorial Commerce
 
+> **Live Demo:** https://cs-mju-shop.vercel.app/
+
 เว็บไซต์ร้านค้าของที่ระลึกครบรอบ 30 ปี **สาขาวิชาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้ (Computer Science, Maejo University)** พัฒนาด้วย **Astro 5 + React 19 + Tailwind CSS v4** ภายใต้ระบบดีไซน์ **Cobalt Editorial Commerce** (`#FFFFFF` × `#1F3FC3` × `#171717` × Sharp Geometry `border-radius: 0px`) พร้อม **iOS-Inspired Motion System** และ **Mobile-First Responsive UI/UX**
 
 ---
