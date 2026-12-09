@@ -154,6 +154,15 @@ main { animation: iosPageEnter 400ms var(--spring-snappy) both; }
 }
 .badge-pop { animation: iosBadgePop 360ms var(--spring-bouncy); }
 
+/* Mobile Responsive Helpers & iOS Safe Area */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+@media (max-width: 1023px) {
+  .touch-target { min-height: 44px; min-width: 44px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

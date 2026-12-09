@@ -32,14 +32,14 @@ export default function ProductGrid() {
       </div>
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 pb-5 border-b border-[#D9DDE5]">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex overflow-x-auto no-scrollbar gap-1.5 pb-1 lg:pb-0 lg:flex-wrap">
           {categories.map((c) => (
-            <button key={c} type="button" onClick={() => setActiveCat(c)} className={`variant-btn py-1 px-3 text-xs ${activeCat === c ? "selected" : ""}`}>{c}</button>
+            <button key={c} type="button" onClick={() => setActiveCat(c)} className={`variant-btn shrink-0 min-h-[40px] px-3.5 text-xs ${activeCat === c ? "selected" : ""}`}>{c}</button>
           ))}
         </div>
         <div className="flex flex-col sm:flex-row gap-2.5">
-          <input value={query} onChange={(e) => setQuery(e.target.value)} type="search" placeholder="ค้นหาชื่อสินค้า..." className="editorial-input sm:w-52 py-1.5 text-sm" />
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className="editorial-input sm:w-44 py-1.5 text-sm">
+          <input value={query} onChange={(e) => setQuery(e.target.value)} type="search" placeholder="ค้นหาชื่อสินค้า..." className="editorial-input sm:w-52 min-h-[44px] text-sm" />
+          <select value={sort} onChange={(e) => setSort(e.target.value)} className="editorial-input sm:w-44 min-h-[44px] text-sm">
             <option value="default">เรียงตาม: แนะนำ</option>
             <option value="price-asc">ราคา: ต่ำ → สูง</option>
             <option value="price-desc">ราคา: สูง → ต่ำ</option>
@@ -49,7 +49,7 @@ export default function ProductGrid() {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
           {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       ) : (

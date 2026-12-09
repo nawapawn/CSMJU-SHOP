@@ -82,6 +82,20 @@ export default function ProductDetail({ product }: { product: Product }) {
         <img src={product.image} alt={product.name} className="max-w-2xl max-h-[85vh] object-contain bg-white border border-white/20" />
       </div>
     )}
+
+    {/* Mobile Sticky Purchase Bar (positioned cleanly above Bottom Navigation) */}
+    <div className="lg:hidden fixed bottom-[58px] inset-x-0 z-30 bg-white border-t border-[#171717] px-4 py-2.5 flex items-center gap-2.5">
+      <div className="shrink-0">
+        <p className="text-[10px] text-[#64748B] leading-none">ราคา</p>
+        <p className="text-base font-extrabold text-[#1F3FC3] leading-tight">{fmt(product.price * qty)} ฿</p>
+      </div>
+      <button type="button" onClick={() => addToCart(product, { color, size, quantity: qty })} className="btn-cobalt flex-1 min-h-[44px] text-xs px-3">
+        เพิ่มลงตะกร้า
+      </button>
+      <button type="button" onClick={() => { if (addToCart(product, { color, size, quantity: qty })) window.location.href = "/checkout"; }} className="btn-outline min-h-[44px] text-xs px-3.5 whitespace-nowrap">
+        ซื้อเลย
+      </button>
+    </div>
     </>
   );
 }

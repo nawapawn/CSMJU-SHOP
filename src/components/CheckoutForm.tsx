@@ -7,6 +7,8 @@ export default function CheckoutForm() {
   const [slipSrc, setSlipSrc] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [successOpen, setSuccessOpen] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const sync = () => setCart(getCart());
@@ -34,6 +36,24 @@ export default function CheckoutForm() {
 
   return (
     <>
+      {/* Mobile Collapsible Order Summary */}
+      <div className="lg:hidden mb-5 border border-[#D9DDE5] bg-[#F8FAFC]">
+        <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="w-full px-4 min-h-[48px] flex items-center justify-between text-xs font-extrabold">
+          <span>สรุปรายการสั่งซื้อ ({totalCount} ชิ้น) {summaryOpen ? "▲" : "▼"}</span>
+          <span className="text-base text-[#1F3FC3]">{fmt(totalPrice)} บาท</span>
+        </button>
+        {summaryOpen && (
+          <div className="px-4 pb-4 border-t border-[#D9DDE5] divide-y divide-[#D9DDE5]">
+            {cart.map((i) => (
+              <div key={i.key} className="py-2 flex justify-between text-xs">
+                <span className="truncate pr-2">{i.name} × {i.quantity}</span>
+                <span className="font-bold shrink-0">{fmt(i.price * i.quantity)} ฿</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <form onSubmit={onSubmit} className="lg:col-span-7 border border-[#D9DDE5] p-6 space-y-5">
           <h2 className="text-xs font-extrabold uppercase tracking-wider pb-2 border-b border-[#D9DDE5]">1. ข้อมูลผู้สั่งซื้อ</h2>
@@ -121,7 +141,9 @@ export default function CheckoutForm() {
             <p className="text-sm text-[#64748B] mb-5">คุณต้องการยืนยันและส่งคำสั่งซื้อนี้ใช่หรือไม่?</p>
             <div className="grid grid-cols-2 gap-3">
               <button type="button" onClick={() => setConfirmOpen(false)} className="btn-outline py-2 text-sm">ยกเลิก</button>
-              <button type="button" onClick={() => { setConfirmOpen(false); clearCart(); setSuccessOpen(true); }} className="btn-cobalt py-2 text-sm">ยืนยัน</button>
+              <button type="button" disabled={submitting} onClick={() => { setSubmitting(true); setConfirmOpen(false); clearCart(); setSuccessOpen(true); }} className="btn-cobalt py-2.5 text-sm">
+                {submitting ? "กำลังส่ง..." : "ยืนยัน"}
+              </button>
             </div>
           </div>
         </div>

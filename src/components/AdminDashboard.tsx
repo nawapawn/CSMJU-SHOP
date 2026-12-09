@@ -29,6 +29,7 @@ export default function AdminDashboard() {
   const [stockFilter, setStockFilter] = useState("all");
   const [delId, setDelId] = useState<string | null>(null);
   const [logoutOpen, setLogoutOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 2200); };
 
@@ -102,12 +103,33 @@ export default function AdminDashboard() {
 
       <div className="flex-1 flex flex-col min-w-0">
         <header className="h-16 bg-white border-b border-[#D9DDE5] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-          <h1 className="text-base font-extrabold">จัดการสต็อกสินค้า</h1>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => setMobileMenuOpen(true)} className="lg:hidden touch-target flex items-center justify-center -ml-2 text-lg" aria-label="เปิดเมนูผู้ดูแล">☰</button>
+            <h1 className="text-base font-extrabold">จัดการสต็อกสินค้า</h1>
+          </div>
           <div className="flex items-center gap-2">
             <a href="/" className="btn-subtle px-3 py-1.5 text-xs">ดูหน้าร้านค้า</a>
-            <button type="button" onClick={() => setLogoutOpen(true)} className="lg:hidden btn-outline px-3 py-1.5 text-xs">ออกจากระบบ</button>
+            <button type="button" onClick={() => setLogoutOpen(true)} className="lg:hidden btn-outline px-3 py-1.5 text-xs">ออก</button>
           </div>
         </header>
+
+        {/* Mobile Admin Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden fixed inset-0 z-50 bg-slate-900/45 flex" onClick={() => setMobileMenuOpen(false)}>
+            <aside className="w-64 bg-[#0F172A] text-white h-full flex flex-col" onClick={(e) => e.stopPropagation()}>
+              <div className="px-5 h-16 border-b border-white/10 flex items-center justify-between font-extrabold">
+                <span>CSMJU <span className="text-[#60A5FA]">ADMIN</span></span>
+                <button type="button" onClick={() => setMobileMenuOpen(false)} className="text-xl p-1">&times;</button>
+              </div>
+              <nav className="flex-1 p-3 space-y-1 text-sm">
+                <a href="#overview" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2.5 bg-[#1F3FC3] font-semibold">ภาพรวมสต็อก</a>
+                <a href="#form" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2.5 text-slate-300">เพิ่ม / แก้ไขสินค้า</a>
+                <a href="#table" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2.5 text-slate-300">รายการสินค้า</a>
+                <a href="/" className="block px-3 py-2.5 text-slate-300 mt-4 pt-3 border-t border-white/10">← กลับหน้าร้านค้า</a>
+              </nav>
+            </aside>
+          </div>
+        )}
 
         <main className="flex-1 p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6">
           <section id="overview" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -155,7 +177,8 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="min-w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-[#171717] bg-[#F8FAFC] text-left text-[11px] font-bold uppercase text-[#64748B]">
@@ -183,6 +206,30 @@ export default function AdminDashboard() {
                   })}
                 </tbody>
               </table>
+            </div>
+
+            {/* Mobile Product Cards */}
+            <div className="md:hidden space-y-3">
+              {filtered.map((p) => {
+                const b = statusOf(p.stock);
+                return (
+                  <div key={p.id} className="border border-[#D9DDE5] p-3.5 flex gap-3">
+                    {p.image ? <img src={p.image} alt={p.name} className="w-16 h-16 object-cover border border-[#D9DDE5] shrink-0" /> : <div className="w-16 h-16 border border-[#D9DDE5] bg-[#F8FAFC] shrink-0" />}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-sm font-bold truncate">{p.name}</h3>
+                        <span className={`px-1.5 py-0.5 text-[10px] font-bold border shrink-0 ${b.cls}`}>{b.label}</span>
+                      </div>
+                      <p className="text-xs text-[#64748B] mt-0.5">{p.category} · คงเหลือ {p.stock}</p>
+                      <p className="text-sm font-extrabold text-[#1F3FC3] mt-1">{p.price.toLocaleString("th-TH")} บาท</p>
+                      <div className="flex gap-2 mt-2.5">
+                        <button type="button" onClick={() => { setEditId(p.id); setName(p.name); setPrice(String(p.price)); setCategory(p.category); setStock(String(p.stock)); setImage(p.image); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-subtle min-h-[40px] text-xs flex-1">แก้ไข</button>
+                        <button type="button" onClick={() => setDelId(p.id)} className="border border-[#DC2626] text-[#DC2626] min-h-[40px] text-xs flex-1">ลบ</button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
         </main>
