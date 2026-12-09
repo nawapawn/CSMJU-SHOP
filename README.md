@@ -96,6 +96,24 @@
 
 ---
 
+## Mobile UX/UI Design (`390×844`)
+
+ออกแบบแบบ **Mobile-First Responsive UX/UI** เพื่อการใช้งานบนสมาร์ตโฟนอย่างลื่นไหล ครบทุกฟีเจอร์สำคัญโดยไม่ต้องซูมหรือเลื่อนแนวนอน:
+
+| หน้าแรก (Mobile Homepage) | รายละเอียดสินค้า (Mobile Product) | แดชบอร์ดแอดมิน (Mobile Admin) |
+| :---: | :---: | :---: |
+| ![Mobile Homepage](docs/screenshots/mobile-homepage.png) | ![Mobile Product Detail](docs/screenshots/mobile-product.png) | ![Mobile Admin Cards](docs/screenshots/mobile-admin.png) |
+
+### จุดเด่นด้าน Mobile UX/UI
+- **Mobile Bottom Navigation Bar (5 เมนู):** แถบนำทางด้านล่างติดขอบจอ (`หน้าแรก` / `สินค้า` / `หมวดหมู่` / `ตะกร้า` / `บัญชี`) พร้อมรองรับ **iOS Safe Area** (`env(safe-area-inset-bottom)`) และขนาดปุ่มกดมาตรฐาน Touch Target (`>= 44×44px`)
+- **Category Bottom Sheet:** กดเลือกหมวดหมู่จากแถบด้านล่างเพื่อเปิด Sheet เลือกสินค้าได้ด้วยมือเดียว
+- **Sticky Bottom Purchase Bar:** บนหน้ารายละเอียดสินค้า มีแถบราคา + ปุ่ม `เพิ่มลงตะกร้า` + `ซื้อเลย` ตรึงไว้ด้านล่างตลอดการเลื่อน
+- **Full-Screen Cart Sheet & Collapsible Summary:** ตะกร้าสินค้าเปิดเต็มจอบนมือถือ และหน้า Checkout ยุบ/ขยายสรุปรายการสั่งซื้อได้เพื่อประหยัดพื้นที่
+- **Compact Accordion Footer:** ปรับ Footer 4 คอลัมน์ให้เป็น Accordion พับเก็บได้บนหน้าจอเล็ก
+- **Admin Mobile Drawer & Card View:** เปลี่ยน Sidebar เป็นลิ้นชักเลื่อนข้าง และแปลงตารางสต็อกสินค้าให้เป็นการ์ดอ่านง่ายบนมือถือ
+
+---
+
 ## Key Features
 
 - **Cobalt Editorial Commerce Design System**: พื้นหลังสีขาวบริสุทธิ์, ตัวอักษรสีดำคมชัด, สีเน้น Cobalt Blue (`#1F3FC3`), กรอบสี่เหลี่ยมคม (`0px`) ทั้งระบบ (ดูรายละเอียดใน [DESIGN.md](DESIGN.md))
