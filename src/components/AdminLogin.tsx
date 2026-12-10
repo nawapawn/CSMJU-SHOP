@@ -21,7 +21,7 @@ export default function AdminLogin() {
     <div className="max-w-3xl mx-auto border border-[#171717] grid grid-cols-1 md:grid-cols-12">
       <div className="md:col-span-5 bg-[#F8FAFC] border-b md:border-b-0 md:border-r border-[#D9DDE5] p-8 flex flex-col justify-between items-center text-center">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1F3FC3] self-start">ADMIN PORTAL</p>
-        <img src="/CSMJU_SHOP/login.png" alt="CSMJU Shop" className="w-40 object-contain my-6" />
+        <img src="/CSMJU_SHOP/login.webp" alt="CSMJU Shop" className="w-40 object-contain my-6" />
         <p className="text-xs text-[#64748B]">ระบบจัดการคลังสินค้า CSMJU SHOP</p>
       </div>
 
