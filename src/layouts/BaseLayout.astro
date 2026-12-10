@@ -14,27 +14,71 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <link rel="icon" type="image/webp" href="/CSMJU_SHOP/favicon cs.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
     <ClientRouter />
   </head>
   <body class="bg-white text-[#171717]">
     <div id="ios-progress-bar" transition:persist></div>
+    <div id="slow-network-pill" transition:persist role="status" aria-live="polite">
+      <span class="loading-spinner"></span>
+      <span>กำลังโหลด...</span>
+    </div>
     <slot />
     <script is:inline>
+      let slowTimer = null;
       const bar = () => document.getElementById("ios-progress-bar");
+      const pill = () => document.getElementById("slow-network-pill");
+
       const start = () => {
         const b = bar();
-        if (!b) return;
-        b.classList.add("active");
-        b.style.width = "22%";
-        requestAnimationFrame(() => (b.style.width = "78%"));
+        if (b) {
+          b.classList.add("active");
+          b.style.width = "22%";
+          requestAnimationFrame(() => (b.style.width = "78%"));
+        }
+        clearTimeout(slowTimer);
+        slowTimer = setTimeout(() => {
+          const p = pill();
+          if (p) p.classList.add("active");
+        }, 250);
       };
+
       const done = () => {
+        clearTimeout(slowTimer);
+        const p = pill();
+        if (p) p.classList.remove("active");
         const b = bar();
-        if (!b) return;
-        b.style.width = "100%";
-        setTimeout(() => { b.classList.remove("active"); setTimeout(() => (b.style.width = "0%"), 220); }, 200);
+        if (b) {
+          b.style.width = "100%";
+          setTimeout(() => { b.classList.remove("active"); setTimeout(() => (b.style.width = "0%"), 220); }, 200);
+        }
+        initImageSkeletons();
       };
+
+      const initImageSkeletons = () => {
+        document.querySelectorAll("img").forEach((img) => {
+          if (img.dataset.imgBound) return;
+          img.dataset.imgBound = "1";
+          if (!img.decoding) img.decoding = "async";
+          if (img.complete && img.naturalWidth > 0) {
+            img.dataset.imgState = "loaded";
+            return;
+          }
+          const parent = img.parentElement;
+          img.dataset.imgState = "loading";
+          if (parent) parent.classList.add("img-skeleton");
+          const finish = () => {
+            img.dataset.imgState = "loaded";
+            if (parent) parent.classList.remove("img-skeleton");
+          };
+          img.addEventListener("load", finish, { once: true });
+          img.addEventListener("error", finish, { once: true });
+        });
+      };
+
+      document.addEventListener("DOMContentLoaded", initImageSkeletons);
       document.addEventListener("astro:before-preparation", start);
       document.addEventListener("astro:page-load", done);
     </script>

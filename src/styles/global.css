@@ -64,6 +64,60 @@ body::-webkit-scrollbar,
 }
 #ios-progress-bar.active { opacity: 1; }
 
+/* Slow-Network Loading Pill (shows only if navigation > 250ms) */
+#slow-network-pill {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translate(-50%, -16px);
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(23, 23, 23, 0.92);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 220ms var(--spring-snappy);
+}
+#slow-network-pill.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.loading-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  border-radius: 9999px !important;
+  animation: spinLoader 650ms linear infinite;
+}
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+/* Image Skeleton Shimmer (for slow connections) */
+@keyframes skeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.img-skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.2s ease-in-out infinite;
+}
+img[data-img-state="loading"] {
+  opacity: 0;
+}
+img[data-img-state="loaded"] {
+  opacity: 1;
+  transition: opacity 220ms ease-out;
+}
+
 /* Page Transition */
 @keyframes iosPageEnter {
   from { opacity: 0; transform: translateY(10px) scale(0.995); }
